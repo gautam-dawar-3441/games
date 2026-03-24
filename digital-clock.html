@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        .clock { font-size: 2em; margin: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Digital Clock</h1>
+    <div class="clock" id="clock"></div>
+    <script>
+        function updateTime() {
+            const date = new Date();
+            const options = { timeZone: 'UTC', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            const utcTime = date.toLocaleTimeString('en-US', options);
+
+            const timezones = ['UTC', 'America/New_York', 'Europe/London', 'Asia/Kolkata', 'Australia/Sydney'];
+            let timeOutput = '';
+            timezones.forEach(tz => {
+                const localTime = date.toLocaleString('en-US', { timeZone: tz, ...options });
+                timeOutput += `Time in ${tz}: ${localTime}<br>`;
+            });
+
+            document.getElementById('clock').innerHTML = timeOutput;
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime(); // initial call
+    </script>
+</body>
+</html>
